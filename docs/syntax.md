@@ -144,7 +144,7 @@ Stats : [n]Float -> [2]Float := {[v]
   ```
   Fnv1a : [n]U8 -> U32 := {[bytes]
     prime := 16777619
-    2166136261 {[h; b] (h Xor U32 b) * prime}/ bytes
+    2166136261 {[hash; byte] (hash Xor U32 byte) * prime}/ bytes
   }
   ```
 
@@ -445,7 +445,7 @@ The types of a block's parameters come from the signature. A block passed to
 an adverb or a modifier gets them from that context instead:
 
 ```
-2166136261 {[h; b] (h Xor U32 b) * 16777619}/ bytes
+2166136261 {[hash; byte] (hash Xor U32 byte) * 16777619}/ bytes
 ```
 
 A named function calls itself by its name:
@@ -658,8 +658,11 @@ NB. hash.sila: FNV-1a hash of a byte string, printed as hex
 
 extern Write : ([n]U8, *World) -> *World := "sila_write_stdout"
 
+NB. hash a byte array down to one 32-bit number (FNV-1a).
+NB. `/` walks the bytes left to right: hash is the result so far, starting
+NB. from the seed on the left, and byte is the next one in line.
 Fnv1a : [n]U8 -> U32 := {[bytes]
-  2166136261 {[h; b] (h Xor U32 b) * 16777619}/ bytes
+  2166136261 {[hash; byte] (hash Xor U32 byte) * 16777619}/ bytes
 }
 
 Hex : U32 -> [8]U8 := {[hash]
